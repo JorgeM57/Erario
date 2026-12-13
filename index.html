@@ -782,30 +782,27 @@ html[data-theme="rose"] .fab{box-shadow:0 10px 26px rgba(248,180,208,.38), 0 2px
 /* ---------- PREVISION ---------- */
 .nom-head{display:flex; align-items:center; justify-content:space-between; margin-bottom:12px;}
 .nom-edit{background:var(--accent-soft); color:var(--accent-2); border:1px solid var(--accent-mid); font-size:12px; font-weight:600; padding:6px 13px; border-radius:999px;}
-.nom-row{display:flex; justify-content:space-between; align-items:baseline; gap:12px; padding:9px 0; border-top:1px solid var(--border); font-size:13px; color:var(--text-dim);}
-.nom-row:first-of-type{border-top:none;}
+.nom-row{display:flex; justify-content:space-between; align-items:center; gap:12px; padding:12px 0; min-height:46px; box-sizing:border-box; border-top:1px solid var(--border); font-size:13px; color:var(--text-dim);}
+.nom-head + .nom-row{border-top:none; padding-top:4px;}
+.nom-row span{color:var(--text-dim);}
+.nom-help{font-size:11.5px; color:var(--text-faint); line-height:1.45; margin:7px 2px 0;}
+.nom-intro{margin:-8px 0 16px;}
 .nom-row b{font-family:var(--font-display); font-weight:600; font-size:14px; color:var(--text); text-align:right;}
 .nom-row b small{display:block; font-family:var(--font-body); font-size:11px; font-weight:500; color:var(--text-faint); margin-top:2px;}
-.nom-row b.nom-up{color:var(--green);}
+.nom-row .nom-up{color:var(--green);}
 .nom-pills{display:flex; flex-wrap:wrap; gap:6px; margin-top:10px;}
 .nom-pill{font-size:11px; font-weight:600; padding:4px 10px; border-radius:999px; background:var(--surface-2); border:1px solid var(--border); color:var(--text-dim);}
-.nom-add{display:flex; align-items:center; justify-content:center; gap:7px; width:100%; margin-top:8px; padding:11px; border-radius:12px; border:1px dashed var(--border-strong); background:transparent; color:var(--accent-2); font-size:13px; font-weight:600;}
+.nom-add{display:flex; align-items:center; justify-content:center; gap:7px; width:100%; margin-top:10px; padding:11px; border-radius:12px; border:1px dashed var(--border-strong); background:transparent; color:var(--accent-2); font-size:13px; font-weight:600;}
 .nom-add svg{width:14px; height:14px;}
-.nom-opts{display:grid; grid-template-columns:1fr 1fr; gap:8px;}
-.nom-opts button{display:flex; flex-direction:column; align-items:flex-start; gap:2px; text-align:left; background:var(--surface-2); border:1px solid var(--border); border-radius:12px; padding:10px 12px;}
+.nom-opts{display:flex; flex-direction:column; gap:8px;}
+.nom-opts button{display:flex; justify-content:space-between; align-items:center; gap:10px; width:100%; text-align:left; background:var(--surface-2); border:1px solid var(--border); border-radius:12px; padding:10px 12px;}
 .nom-opts button b{font-size:13.5px; font-weight:600;}
 .nom-opts button small{font-size:11px; color:var(--text-faint);}
 .nom-opts button.on{border-color:var(--accent); background:var(--accent-soft);}
 .nom-opts button.on b{color:var(--accent-2);}
 .nom-two{display:grid; grid-template-columns:1fr 1fr; gap:10px;}
 .form-row input[type=month]{width:100%; max-width:100%; box-sizing:border-box; -webkit-appearance:none; appearance:none; display:block; background:var(--surface-2); border:1px solid var(--border); border-radius:var(--radius-sm); color:var(--text); font:inherit; font-size:15px; padding:13px 14px; min-height:48px;}
-.proj-lines{margin-top:12px; background:var(--surface-2); border:1px solid var(--border); border-radius:var(--radius-sm); padding:10px 14px;}
-.proj-lines-ttl{font-size:10.5px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--text-faint); margin-bottom:4px;}
-.proj-line{display:flex; justify-content:space-between; gap:10px; padding:6px 0; font-size:12.5px; color:var(--text-dim); border-top:1px solid var(--border);}
-.proj-line:first-of-type{border-top:none;}
-.proj-line span{min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
-.proj-line b{font-family:var(--font-display); font-weight:600; flex:0 0 auto;}
-.proj-line b.income{color:var(--green);} .proj-line b.expense{color:var(--red);}
+.nom-two input{height:48px; min-height:48px; box-sizing:border-box; padding:0 14px; font-size:15px; line-height:normal;}
 .cmp-note{display:flex; gap:8px; align-items:flex-start; font-size:11.5px; color:var(--text-faint); line-height:1.45; margin:10px 0 4px;}
 .cmp-note svg{width:14px; height:14px; flex:0 0 auto; margin-top:1px; color:var(--accent-2);}
 .proj-range{font-size:10.5px; color:var(--text-faint); margin-top:4px; white-space:nowrap;}
@@ -2321,9 +2318,9 @@ function renderComparativaCard(ingresos, gastos){
 const FC_MAX_MONTHS = 24, FC_HALF_LIFE = 6, FC_H = 120, FC_HORIZONS = [6,12,60,120];
 const FC_PAGA_MONTHS = [5, 11];   // junio y diciembre (0 = enero)
 const FC_PAGAS_OPTS = [
-  ['14','14 pagas','Junio y diciembre'],
+  ['14','14 pagas','Extra en junio y diciembre'],
   ['12','12 pagas','Sin pagas extra'],
-  ['14p','Prorrateadas','Pagas incluidas en la nómina'],
+  ['14p','Prorrateadas','Incluidas en cada nómina'],
   ['auto','Automático','Según tu historial'],
 ];
 let FC_CACHE = null; let FC_SIG = ''; let FC_MODELS = {};
@@ -2521,7 +2518,7 @@ function fcBuild(accId, cutoffKey){
   const sResVals = normalSal.map(m=>m.S - baseDet);
   const sResWs = normalSal.map(m=>ws[idx.get(m.key)]);
   const sResClip = fcClip(sResVals);
-  M.salary = { has:hasSalary, base, baseDet, manual:ownsSalary && cfg.base>0, pagas14, ratio, pagaManual:cfg.pagaAmt>0, observed:obs, salaryDay, pagaDay, raise, salaryAcc, ownsSalary,
+  M.salary = { has:hasSalary, base, baseDet, manual:ownsSalary && cfg.base>0, pagas14, ratio, pagaManual:cfg.pagaAmt>0, pagaKnown: cfg.pagaAmt>0 || obs.length>0, observed:obs, salaryDay, pagaDay, raise, salaryAcc, ownsSalary,
     resMean: sResClip.length ? fcMean(sResClip, sResWs) : 0 };
   M.baseAt = baseAt; M.pagaAt = pagaAt;
   M.sResSample = fcSampler(sResClip, sResWs);
@@ -2641,7 +2638,7 @@ function fcCurrent(M){
   out.pendingS = pendingS; out.pendingPaga = pendingPaga; out.pendRecIn = pRi; out.pendRecOut = pR; out.pendFixed = pF; out.pendAnnual = pA;
   out.pendFixedList = pendFixed; out.pendAnnualList = pendAnnual; out.pendRecOutList = pendRecOut;
   out.remV = remV; out.remO = remO; out.remT = remT; out.remX = remX;
-  out.projI = ing + pendingS + pendingPaga + pRi + remO;
+  out.projI = ing + pendingS + pendingPaga + pRi;   // sin "otros ingresos": son ocasionales (ajustes, devoluciones)
   out.projG = gas + pR + pF + pA + remV + remX;
   out.remainder = (out.projI - ing) - (out.projG - gas) + remT;
   out.pendingIncome = pendingS + pendingPaga > 0;
@@ -2798,58 +2795,55 @@ function fcPace(){
 }
 
 function renderNominaCard(){
-  const M = fc(); const s = M.salary;
-  const cfg = fcCfg();
-  const pagasTxt = ({'14':'14 pagas · junio y diciembre', '12':'12 pagas', '14p':'Pagas prorrateadas', 'auto': s && s.pagas14 ? 'Automático · detecto pagas en junio y diciembre' : 'Automático · sin pagas extra detectadas'})[cfg.pagas];
+  const M = fc(); const s = M.salary; const cfg = fcCfg();
+  const pagasTxt = ({'14':'Junio y diciembre', '12':'No', '14p':'Prorrateadas', 'auto': s && s.pagas14 ? 'Junio y diciembre' : 'No'})[cfg.pagas];
+  const head = `<div class="nom-head"><div class="card-title" style="margin:0;">Nómina y pagas</div><button class="nom-edit" id="btnNomina">Ajustar</button></div>`;
   if(!M.ok || !s || !s.has){
-    return `<div class="card nom-card">
-      <div class="nom-head"><div class="card-title" style="margin:0;">Nómina y pagas</div><button class="nom-edit" id="btnNomina">Ajustar</button></div>
-      <p class="proj-note">${M.n ? 'No encuentro tu nómina. Apunta tus ingresos de sueldo con la categoría <b>Nómina</b>, o indica aquí cuánto cobras, para que la previsión cuente con ella y con tus pagas extra.' : 'Cuando tengas un mes completo de movimientos, aquí verás tu nómina, tus pagas extra y tu subida prevista.'}</p>
-      <div class="nom-pills"><span class="nom-pill">${pagasTxt}</span></div>
+    return `<div class="card nom-card">${head}
+      <p class="proj-note">${M.n ? 'No encuentro tu nómina. Apúntala con la categoría <b>Nómina</b> o indícala en Ajustar.' : 'Con un mes completo de movimientos verás aquí tu nómina y tus pagas.'}</p>
     </div>`;
   }
+  const rows = [['Nómina', `${fmtMoney(s.base)}€`]];
+  rows.push(['Pagas extra', pagasTxt]);
   const K = M.curKey;
   let nextK = null; for(let k=0;k<=12;k++){ if(M.pagaAt(K+k)>0){ nextK = K+k; break; } }
-  let nextTxt = '';
   if(nextK!=null){
-    const amt = M.pagaAt(nextK);
     const done = nextK===K && M.current && M.current.pendingPaga<=0;
-    nextTxt = `<div class="nom-row"><span>Próxima paga extra</span><b>${done ? 'Cobrada este mes' : `${cap1(fcMonthName(nextK))}${nextK!==K && Math.floor(nextK/12)!==Math.floor(K/12) ? ' '+Math.floor(nextK/12) : ''} · ~${fmtMoney(amt)}€`}</b></div>`;
+    const mes = cap1(fcMonthName(nextK)) + (Math.floor(nextK/12)!==Math.floor(K/12) ? ' '+Math.floor(nextK/12) : '');
+    rows.push(['Próxima paga', done ? 'Cobrada' : `${mes} · ${s.pagaKnown ? fmtMoney(M.pagaAt(nextK))+'€' : 'por confirmar'}`]);
   }
-  const raiseTxt = s.raise
-    ? `<div class="nom-row"><span>Subida prevista</span><b class="nom-up">${cap1(fcMonthLabel(s.raise.k))} · ${fmtMoney(s.raise.amount)}€</b></div>`
-    : `<button class="nom-add" id="btnNominaRaise">${svg('plus')} Añadir subida de sueldo prevista</button>`;
-  return `<div class="card nom-card">
-    <div class="nom-head"><div class="card-title" style="margin:0;">Nómina y pagas</div><button class="nom-edit" id="btnNomina">Ajustar</button></div>
-    <div class="nom-row"><span>Nómina habitual</span><b>${fmtMoney(s.base)}€ <small>${s.manual ? 'indicada por ti' : 'detectada'} · día ${s.salaryDay}</small></b></div>
-    ${nextTxt}
-    ${raiseTxt}
+  if(s.raise) rows.push(['Subida', `<span class="nom-up">${cap1(fcMonthLabel(s.raise.k))} · ${fmtMoney(s.raise.amount)}€</span>`]);
+  return `<div class="card nom-card">${head}
+    ${rows.map(([l,v])=>`<div class="nom-row"><span>${l}</span><b>${v}</b></div>`).join('')}
+    ${!s.raise ? `<button class="nom-add" id="btnNominaRaise">${svg('plus')} Añadir subida de sueldo</button>` : ''}
     ${!s.pagas14 && s.observed.length ? `<p class="cmp-note">${svg('nomina')} En tu historial veo pagas extra en ${[...new Set(s.observed.map(o=>fcMonthName(o.key)))].join(' y ')}. Si sigues cobrándolas, elige «14 pagas» en Ajustar.</p>` : ''}
-    <div class="nom-pills"><span class="nom-pill">${pagasTxt}</span>${s.pagas14 ? `<span class="nom-pill">Paga ≈ ${Math.round(s.ratio*100)}% de la nómina${s.pagaManual ? '' : s.observed.length ? ' · según tus pagas' : ''}</span>` : ''}</div>
   </div>`;
 }
 function openNominaModal(focusRaise){
   const M = fc(); const s = M.salary || {}; const cfg = fcCfg();
   const det = s.baseDet || 0;
   let pagas = cfg.pagas;
-  const now = new Date(); const defFrom = now.getFullYear()<=2027 && fcKey(now) < 2027*12+2 ? '2027-03' : fcYM(fcKey(now)+1);
+  const now = new Date(); const defFrom = fcKey(now) < 2027*12+2 ? '2027-03' : fcYM(fcKey(now)+1);
   const raiseOn = !!cfg.raise || !!focusRaise;
+  const opts = FC_PAGAS_OPTS.filter(o=>o[0]!=='auto' || pagas==='auto');
+  const numVal = v => v ? String(v).replace('.',',') : '';
+  const pagaPh = s.observed && s.observed.length && det ? `Según tus pagas: ${fmtMoney(s.ratio*det)}` : 'Aún no la sé';
   openModal(`<div class="modal-title">Nómina y pagas</div>
-    <p class="proj-note" style="margin:-8px 0 14px;">La previsión usa esto para colocar tu nómina y tus pagas extra en el mes exacto. Lo que dejes vacío se calcula solo con tu historial.</p>
-    <div class="form-row nopad"><label>Pagas</label><div class="nom-opts" id="nomPagas">${FC_PAGAS_OPTS.map(o=>`<button data-p="${o[0]}" class="${o[0]===pagas?'on':''}"><b>${o[1]}</b><small>${o[2]}</small></button>`).join('')}</div></div>
-    <div class="form-row nopad"><label>Nómina mensual neta (€)</label><input type="tel" inputmode="decimal" id="nomBase" value="${cfg.base ? String(cfg.base).replace('.',',') : ''}" placeholder="${det ? 'Detectada: '+fmtMoney(det) : 'Ej. 1.850'}"></div>
-    <div class="form-row nopad" id="nomPagaRow" style="${pagas==='14'||pagas==='auto'?'':'display:none;'}"><label>Cada paga extra neta (€)</label><input type="tel" inputmode="decimal" id="nomPaga" value="${cfg.pagaAmt ? String(cfg.pagaAmt).replace('.',',') : ''}" placeholder="${s.observed && s.observed.length && det ? 'Según tus pagas: '+fmtMoney(s.ratio*det) : 'Igual que la nómina'}"></div>
-    <label class="switch-row" style="margin-bottom:12px;"><span class="sw-text"><b>Subida de sueldo prevista</b><small>Desde ese mes, la previsión usa la nueva nómina</small></span><input type="checkbox" id="nomRaiseOn" ${raiseOn?'checked':''}><i class="switch"></i></label>
+    <p class="proj-note nom-intro">Lo que dejes vacío lo calculo con tus movimientos.</p>
+    <div class="form-row nopad"><label>Pagas</label><div class="nom-opts" id="nomPagas">${opts.map(o=>`<button data-p="${o[0]}" class="${o[0]===pagas?'on':''}"><b>${o[1]}</b><small>${o[2]}</small></button>`).join('')}</div></div>
+    <div class="form-row nopad"><label>Nómina neta al mes</label><input type="tel" inputmode="decimal" id="nomBase" value="${numVal(cfg.base)}" placeholder="${det ? 'Detectada: '+fmtMoney(det)+'€' : 'Ej. 1.850'}"></div>
+    <div class="form-row nopad" id="nomPagaRow" style="${pagas==='12'||pagas==='14p'?'display:none;':''}"><label>Paga extra neta</label><input type="tel" inputmode="decimal" id="nomPaga" value="${numVal(cfg.pagaAmt)}" placeholder="${pagaPh}">
+      <p class="nom-help">Déjala vacía si aún no la sabes: queda «por confirmar» y, cuando cobres la primera, uso su importe real.</p></div>
+    <label class="switch-row" style="margin-bottom:12px;"><span class="sw-text"><b>Subida de sueldo</b><small>Desde ese mes uso la nueva nómina</small></span><input type="checkbox" id="nomRaiseOn" ${raiseOn?'checked':''}><i class="switch"></i></label>
     <div id="nomRaiseBox" style="${raiseOn?'':'display:none;'}">
       <div class="nom-two">
-        <div class="form-row nopad"><label>A partir de</label><input type="month" id="nomRaiseFrom" value="${cfg.raise ? cfg.raise.from : defFrom}"></div>
-        <div class="form-row nopad"><label>Nueva nómina neta (€)</label><input type="tel" inputmode="decimal" id="nomRaiseAmt" value="${cfg.raise ? String(cfg.raise.amount).replace('.',',') : ''}" placeholder="Ej. 2.400"></div>
+        <div class="form-row nopad"><label>Desde</label><input type="month" id="nomRaiseFrom" value="${cfg.raise ? cfg.raise.from : defFrom}"></div>
+        <div class="form-row nopad"><label>Nueva nómina</label><input type="tel" inputmode="decimal" id="nomRaiseAmt" value="${cfg.raise ? numVal(cfg.raise.amount) : ''}" placeholder="Ej. 2.400"></div>
       </div>
-      <p class="proj-note" style="margin:-4px 0 14px;">Las pagas extra se reparten por semestres: la de junio cuenta enero-junio y la de diciembre julio-diciembre, así que la primera tras la subida sale proporcional.</p>
     </div>
     <div class="btn-row"><button class="btn solid" id="nomSave">Guardar</button></div>`);
   const wrap = document.getElementById('nomPagas');
-  wrap.querySelectorAll('button').forEach(b=>b.addEventListener('click', ()=>{ pagas = b.dataset.p; wrap.querySelectorAll('button').forEach(x=>x.classList.toggle('on', x===b)); document.getElementById('nomPagaRow').style.display = (pagas==='14'||pagas==='auto') ? '' : 'none'; }));
+  wrap.querySelectorAll('button').forEach(b=>b.addEventListener('click', ()=>{ pagas = b.dataset.p; wrap.querySelectorAll('button').forEach(x=>x.classList.toggle('on', x===b)); document.getElementById('nomPagaRow').style.display = (pagas==='12'||pagas==='14p') ? 'none' : ''; }));
   wireSwitch('nomRaiseOn', 'nomRaiseBox');
   if(focusRaise){ setTimeout(()=>{ const el = document.getElementById('nomRaiseAmt'); if(el) el.focus(); }, 250); }
   document.getElementById('nomSave').addEventListener('click', ()=>{
@@ -2860,32 +2854,23 @@ function openNominaModal(focusRaise){
       const from = (document.getElementById('nomRaiseFrom').value||'').slice(0,7);
       const amt = simNum(document.getElementById('nomRaiseAmt').value);
       if(!/^\d{4}-\d{2}$/.test(from)){ showToast('Elige el mes de la subida'); return; }
-      if(!amt){ showToast('Indica la nueva nómina mensual'); return; }
+      if(!amt){ showToast('Indica la nueva nómina'); return; }
       raise = { from, amount: amt };
     }
     DATA.forecast = { pagas, base: base||null, pagaAmt: paga||null, raise };
-    persist(); closeModal(); refreshCurrentContext(); showToast('Previsión actualizada');
+    persist(); closeModal(); refreshCurrentContext(); showToast('Guardado');
   });
 }
 
 function renderProyeccionCard(){
   const now = new Date();
   const M = fc(); const cm = fcCurrentMonth();
-  const projBalance = cm.projI - cm.projG;
   const mes = now.toLocaleDateString('es-ES',{month:'long'});
   if(!M.current || (!M.ok && !(cm.gas>0 || cm.ing>0))){
-    return `<div class="card"><div class="card-title">Proyección · ${monthYearLabel(now)}</div><p class="proj-note">Cuando apuntes tus primeros movimientos del mes verás aquí cómo es probable que lo termines.</p></div>`;
+    return `<div class="card"><div class="card-title">Proyección · ${monthYearLabel(now)}</div><p class="proj-note">Cuando apuntes movimientos este mes verás aquí cómo lo terminarás.</p></div>`;
   }
-  const paceTxt = cm.method==='profile' && cm.pace ? (cm.pace>1.12 ? ` Tu gasto del día a día va <b style="color:var(--red)">algo por encima</b> de lo habitual.` : cm.pace<0.88 ? ` Tu gasto del día a día va <b style="color:var(--green)">por debajo</b> de lo habitual.` : ` Tu gasto del día a día va a su ritmo habitual.`) : '';
-  const lines = [];
-  if(cm.pendingS>0) lines.push(['Nómina por cobrar', cm.pendingS, 'in']);
-  if(cm.pendingPaga>0) lines.push(['Paga extra por cobrar', cm.pendingPaga, 'in']);
-  if(cm.pendRecIn>0) lines.push(['Ingresos habituales pendientes', cm.pendRecIn, 'in']);
-  if(cm.remO>=1) lines.push(['Otros ingresos probables', cm.remO, 'in']);
-  if(cm.pendRecOut + cm.pendFixed > 0) lines.push(['Fijos y habituales por pagar', cm.pendRecOut + cm.pendFixed, 'out']);
-  if(cm.pendAnnual>0) lines.push([`Gasto anual: ${escHtml(cm.pendAnnualList.map(a=>a.name).join(', '))}`, cm.pendAnnual, 'out']);
-  if(cm.remV>=1) lines.push(['Gasto del día a día que falta', cm.remV, 'out']);
-  if(cm.remX>=1) lines.push(['Margen para imprevistos', cm.remX, 'out']);
+  const bal = cm.projI - cm.projG;
+  const paceTxt = cm.method==='profile' && cm.pace ? (cm.pace>1.12 ? ` Tu gasto del día a día va <b style="color:var(--red)">por encima</b> de lo habitual.` : cm.pace<0.88 ? ` Tu gasto del día a día va <b style="color:var(--green)">por debajo</b> de lo habitual.` : '') : '';
   return `
     <div class="card">
       <div class="card-title">Proyección · ${monthYearLabel(now)}</div>
@@ -2893,9 +2878,7 @@ function renderProyeccionCard(){
         <div class="proj-stat"><div class="proj-stat-lbl">Gasto estimado</div><div class="proj-stat-val expense">${fmtMoney(cm.projG)}€</div></div>
         <div class="proj-stat"><div class="proj-stat-lbl">Ingreso estimado</div><div class="proj-stat-val income">${fmtMoney(cm.projI)}€</div></div>
       </div>
-      <p class="proj-note">Llevas ${fmtMoney(cm.gas)}€ gastados y ${fmtMoney(cm.ing)}€ ingresados en ${cm.day} de ${cm.dim} días.${cm.method==='linear' ? ' Con poco historial aún, proyecto tu gasto a este ritmo:' : ''} Terminarás ${mes} con un saldo aproximado de <b style="color:${projBalance>=0?'var(--green)':'var(--red)'}">${projBalance>=0?'+':''}${fmtMoney(projBalance)}€</b>.${paceTxt}</p>
-      ${lines.length ? `<div class="proj-lines"><div class="proj-lines-ttl">Lo que falta este mes</div>${lines.map(([l,v,k])=>`<div class="proj-line"><span>${l}</span><b class="${k==='in'?'income':'expense'}">${k==='in'?'+':'−'}${fmtMoney(v)}€</b></div>`).join('')}</div>` : ''}
-      ${M.n>=2 ? `<p class="proj-note" style="margin-top:10px; color:var(--text-faint);">Un ${mes} normal tuyo: ${fmtMoney(cm.baseG)}€ de gasto y ${fmtMoney(cm.baseI)}€ de ingreso${cm.plan && cm.plan.P>0 ? ' (con paga extra)' : ''}.</p>` : ''}
+      <p class="proj-note">Terminarás ${mes} con <b style="color:${bal>=0?'var(--green)':'var(--red)'}">${bal>=0?'+':''}${fmtMoney(bal)}€</b>.${paceTxt}</p>
     </div>
   `;
 }
@@ -3046,35 +3029,23 @@ function overallMonthlyIngreso(monthsBack){
 function renderPrediccionCard(){
   const bal = totalBalance(); const M = fc();
   if(!M.ok || !M.sim || !M.sim.ok){
-    return `<div class="card"><div class="card-title">Predicción de saldo</div><p class="proj-note">Aún no hay historial suficiente: en cuanto tengas un mes completo apuntado empezaré a predecir tu saldo, y cada mes será más precisa.</p></div>`;
+    return `<div class="card"><div class="card-title">Predicción de saldo</div><p class="proj-note">Con un mes completo de movimientos empezaré a predecir tu saldo.</p></div>`;
   }
   const H = [['6 meses',6],['1 año',12],['5 años',60],['10 años',120]].map(([lbl,h])=>{ const r = fcHorizon(h); return {lbl, val:bal+r.exp, lo:bal+r.lo, hi:bal+r.hi}; });
   const rel = fcReliability(); const bt = M.backtest || {n:0};
-  const nx = fcNextMonths(M, 12); const pace = fcPace();
-  const savingsRate = nx.inc>0 ? Math.round(pace*12/nx.inc*100) : null;
-  const s = M.salary; const inc = [];
+  const pace = fcPace(); const s = M.salary;
   let nPagas = 0; for(let k=1;k<=12;k++) if(M.pagaAt(M.curKey+k)>0) nPagas++;
-  if(nPagas) inc.push(`${nPagas===1?'1 paga extra':nPagas+' pagas extra'} (${fmtMoney(nx.pagas)}€)`);
-  if(s.raise && s.raise.k>M.curKey) inc.push(`tu subida desde ${fcMonthLabel(s.raise.k)}`);
-  if(M.annual.length) inc.push(`${M.annual.length===1?'1 gasto anual':M.annual.length+' gastos anuales'} (${escHtml(M.annual.map(a=>a.name).slice(0,3).join(', '))})`);
-  const fixedN = M.fixed.length + M.recOut.length;
-  if(fixedN) inc.push(`${fmtMoney(M.fixedSum + M.recOutSum)}€/mes en fijos`);
-  const shock = M.shock.mean + Math.max(0, (M.var.rMean-1)*M.var.level);
-  if(shock>=5) inc.push(`unos ${fmtMoney(shock)}€/mes de imprevistos, según tu historial`);
-  const btTxt = bt.n>=3
-    ? `He comprobado la previsión con tus últimos ${bt.n} meses: se desvió de media <b style="color:var(--text)">${fmtMoney(bt.errAbs)}€/mes</b>${bt.errPct!=null ? ` (un ${Math.round(bt.errPct)}% de tus ingresos)` : ''}.`
-    : `Con ${M.n} mes${M.n===1?'':'es'} completo${M.n===1?'':'s'} aún no puedo medir mi acierto; con 4 meses lo compruebo contra tus datos reales.`;
+  const extras = [];
+  if(nPagas) extras.push(`${nPagas===1?'1 paga extra':nPagas+' pagas extra'}${s.pagaKnown ? '' : ' estimadas'}`);
+  if(s.raise && s.raise.k>M.curKey && s.raise.k<=M.curKey+12) extras.push('tu subida');
   return `
     <div class="card">
       <div class="card-title">Predicción de saldo</div>
       <div class="proj-grid" style="grid-template-columns:1fr 1fr;">
         ${H.map(h=>`<div class="proj-stat"><div class="proj-stat-lbl">${h.lbl}</div><div class="proj-stat-val" style="color:${h.val>=bal?'var(--green)':'var(--red)'}">${fmtMoney(h.val)}€</div><div class="proj-range">entre ${fmtShortMoney(h.lo)} y ${fmtShortMoney(h.hi)}</div></div>`).join('')}
       </div>
-      <p class="proj-note" style="margin-top:14px;">En los próximos 12 meses ahorrarás unos <b style="color:${pace>=0?'var(--green)':'var(--red)'}">${pace>=0?'+':''}${fmtMoney(pace*12)}€</b> (${pace>=0?'+':''}${fmtMoney(pace)}€/mes de media${savingsRate!=null ? `, un ${savingsRate}% de lo que ingresas` : ''}).</p>
-      ${inc.length ? `<p class="proj-note" style="margin-top:8px;">Cuenta con ${inc.length>1 ? inc.slice(0,-1).join(', ')+' y '+inc[inc.length-1] : inc[0]}.</p>` : ''}
-      <div class="fc-meta"><span class="fc-pill fc-${rel}">Fiabilidad ${rel}</span><span>${M.n} mes${M.n===1?'':'es'} de historial${M.var.seasonal ? ' · con estacionalidad' : ''}</span></div>
-      <p class="proj-note" style="margin-top:8px;">${btTxt}</p>
-      <p class="proj-note" style="margin-top:8px; color:var(--text-faint);">Cada mes se calcula por partes (nómina, pagas, fijos, anuales y gasto del día a día) y los rangos salen de 1.500 simulaciones con tus meses reales: 8 de cada 10 veces acabarás dentro. A más años vista, más amplio; no incluye inflación ni cambios que no conozca.</p>
+      <p class="proj-note">Próximos 12 meses: <b style="color:${pace>=0?'var(--green)':'var(--red)'}">${pace>=0?'+':''}${fmtMoney(pace*12)}€</b> (${fmtMoney(pace)}€/mes)${extras.length ? ', con '+extras.join(' y ') : ''}.</p>
+      <div class="fc-meta"><span class="fc-pill fc-${rel}">Fiabilidad ${rel}</span><span>${M.n} mes${M.n===1?'':'es'} de historial${bt.n>=3 ? ` · error medio ${fmtMoney(bt.errAbs)}€/mes` : ''}</span></div>
     </div>
   `;
 }
