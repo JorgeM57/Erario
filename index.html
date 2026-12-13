@@ -780,20 +780,17 @@ html[data-theme="rose"] .fab{box-shadow:0 10px 26px rgba(248,180,208,.38), 0 2px
 .del-note{font-size:12px; color:var(--text-faint);}
 
 /* ---------- PREVISION ---------- */
-.nom-head{display:flex; align-items:center; justify-content:space-between; margin-bottom:12px;}
+.nom-head{display:flex; align-items:center; justify-content:space-between; margin-bottom:2px;}
 .nom-edit{background:var(--accent-soft); color:var(--accent-2); border:1px solid var(--accent-mid); font-size:12px; font-weight:600; padding:6px 13px; border-radius:999px;}
 .nom-row{display:flex; justify-content:space-between; align-items:center; gap:12px; padding:12px 0; min-height:46px; box-sizing:border-box; border-top:1px solid var(--border); font-size:13px; color:var(--text-dim);}
-.nom-head + .nom-row{border-top:none; padding-top:4px;}
+.nom-head + .nom-row{border-top:none;}
+.nom-row:last-child{padding-bottom:0; min-height:34px;}
 .nom-row span{color:var(--text-dim);}
 .nom-help{font-size:11.5px; color:var(--text-faint); line-height:1.45; margin:7px 2px 0;}
 .nom-intro{margin:-8px 0 16px;}
 .nom-row b{font-family:var(--font-display); font-weight:600; font-size:14px; color:var(--text); text-align:right;}
 .nom-row b small{display:block; font-family:var(--font-body); font-size:11px; font-weight:500; color:var(--text-faint); margin-top:2px;}
 .nom-row .nom-up{color:var(--green);}
-.nom-pills{display:flex; flex-wrap:wrap; gap:6px; margin-top:10px;}
-.nom-pill{font-size:11px; font-weight:600; padding:4px 10px; border-radius:999px; background:var(--surface-2); border:1px solid var(--border); color:var(--text-dim);}
-.nom-add{display:flex; align-items:center; justify-content:center; gap:7px; width:100%; margin-top:10px; padding:11px; border-radius:12px; border:1px dashed var(--border-strong); background:transparent; color:var(--accent-2); font-size:13px; font-weight:600;}
-.nom-add svg{width:14px; height:14px;}
 .nom-opts{display:flex; flex-direction:column; gap:8px;}
 .nom-opts button{display:flex; justify-content:space-between; align-items:center; gap:10px; width:100%; text-align:left; background:var(--surface-2); border:1px solid var(--border); border-radius:12px; padding:10px 12px;}
 .nom-opts button b{font-size:13.5px; font-weight:600;}
@@ -2815,7 +2812,6 @@ function renderNominaCard(){
   if(s.raise) rows.push(['Subida', `<span class="nom-up">${cap1(fcMonthLabel(s.raise.k))} · ${fmtMoney(s.raise.amount)}€</span>`]);
   return `<div class="card nom-card">${head}
     ${rows.map(([l,v])=>`<div class="nom-row"><span>${l}</span><b>${v}</b></div>`).join('')}
-    ${!s.raise ? `<button class="nom-add" id="btnNominaRaise">${svg('plus')} Añadir subida de sueldo</button>` : ''}
     ${!s.pagas14 && s.observed.length ? `<p class="cmp-note">${svg('nomina')} En tu historial veo pagas extra en ${[...new Set(s.observed.map(o=>fcMonthName(o.key)))].join(' y ')}. Si sigues cobrándolas, elige «14 pagas» en Ajustar.</p>` : ''}
   </div>`;
 }
@@ -3166,7 +3162,6 @@ function renderFuturo(){
   const addGoalBtn = document.getElementById('btnAddGoal'); if(addGoalBtn) addGoalBtn.addEventListener('click', ()=>openGoalModal(null));
   document.querySelectorAll('#futuroBody [data-editgoal]').forEach(row=>row.addEventListener('click', ()=>openGoalModal(row.dataset.editgoal)));
   const nomBtn = document.getElementById('btnNomina'); if(nomBtn) nomBtn.addEventListener('click', ()=>openNominaModal(false));
-  const raiseBtn = document.getElementById('btnNominaRaise'); if(raiseBtn) raiseBtn.addEventListener('click', ()=>openNominaModal(true));
   wireSimulador();
 }
 function periodsSinceFirstTx(gran){
