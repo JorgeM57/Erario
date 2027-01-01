@@ -537,11 +537,11 @@ p{margin:0;}
 .form-row input[type=date]::-webkit-date-and-time-value{text-align:left;}
 .form-row.nopad{padding:0;}
 .icon-picker{display:grid; grid-template-columns:repeat(6,1fr); gap:8px;}
-#mAccIcons, #mGoalIcons{grid-template-columns:repeat(7,1fr); gap:7px;}
+#mAccIcons, #mGoalIcons{grid-template-columns:repeat(6,1fr); gap:8px;}
 .icon-picker button{width:100%; aspect-ratio:1; border-radius:12px; background:var(--surface-2); border:1px solid var(--border); display:flex; align-items:center; justify-content:center; color:var(--text-dim);}
 .icon-picker button svg{width:18px; height:18px;}
 .icon-picker button.active{border-color:var(--accent); color:var(--accent-2); background:var(--accent-dim);}
-.color-picker{display:flex; gap:11px; flex-wrap:wrap;}
+.color-picker{display:grid; grid-template-columns:repeat(6, 1fr); justify-items:center; gap:10px 8px;}
 .color-picker button{width:34px; height:34px; border-radius:50%; border:2px solid transparent;}
 .color-picker button.active{border-color:var(--text); transform:scale(1.08);}
 
@@ -1753,6 +1753,16 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var n,r,i,a,
 
 /* ============ ICONS ============ */
 const ICONS = {
+  bank:'<path d="M3 9.5L12 4l9 5.5"/><path d="M4 20h16"/><path d="M6 11v6.5M10 11v6.5M14 11v6.5M18 11v6.5"/>',
+  key:'<circle cx="8" cy="15.5" r="4"/><path d="M11 12.5L19.5 4"/><path d="M16 7.5l2.5 2.5"/><path d="M13.5 10l2 2"/>',
+  shield:'<path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.2-7.5 9.5-4.3-1.3-7.5-4.9-7.5-9.5V6z"/><path d="M9 12l2.2 2.2L15.5 10"/>',
+  umbrella:'<path d="M3 12.5a9 9 0 0 1 18 0z"/><path d="M12 12.5v6a2 2 0 0 1-4 0"/><path d="M12 3.5v0"/>',
+  paw:'<circle cx="6.5" cy="10" r="1.8"/><circle cx="10" cy="6" r="1.8"/><circle cx="14.5" cy="6" r="1.8"/><circle cx="18" cy="10" r="1.8"/><path d="M12.2 12c-2.6 0-5.5 3.3-5.5 5.6 0 1.6 1.3 2.4 2.8 2.4 1.1 0 1.8-.5 2.7-.5s1.6.5 2.7.5c1.5 0 2.8-.8 2.8-2.4 0-2.3-2.9-5.6-5.5-5.6z"/>',
+  cap:'<path d="M2.5 9L12 4.5 21.5 9 12 13.5z"/><path d="M6.5 11v4.5c1.5 1.5 3.5 2.2 5.5 2.2s4-.7 5.5-2.2V11"/><path d="M21.5 9v5"/>',
+  gym:'<rect x="5" y="7" width="3" height="10" rx="1"/><rect x="16" y="7" width="3" height="10" rx="1"/><path d="M8 12h8"/><path d="M3 10v4M21 10v4"/>',
+  coffee:'<path d="M4 9.5h12v4.5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M16 11h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3.5c-.6.8-.6 1.7 0 2.5M12 3.5c-.6.8-.6 1.7 0 2.5"/>',
+  phone:'<rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/>',
+  bulb:'<path d="M9.5 18h5"/><path d="M10.2 21h3.6"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2V16h5.2v-.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/>',
   report:'<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/><path d="M10 17v-3M13 17v-5M16 17v-2"/>',
   palette:'<path d="M12 3a9 9 0 1 0 0 18c1.2 0 1.7-1.4.9-2.2-.8-.8-.3-2.2.9-2.2H16a5 5 0 0 0 5-5C21 7 17 3 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/>',
   chevD:'<path d="M6 9l6 6 6-6"/>',
@@ -1820,13 +1830,24 @@ function ensureChartLib(){
 function chartFallbackHTML(){ return `<div class="empty" style="padding:24px 0;">${svg('empty')}<p>No se pudo cargar el motor de gráficos.<br>Comprueba tu conexión a internet.</p></div>`; }
 function chartFallbackInner(){ return `${svg('empty')}<p>No se pudo cargar el motor de gráficos.<br>Comprueba tu conexión.</p>`; }
 
-const ACCOUNT_ICON_KEYS = ['wallet','piggy','plane','card','target','extra','invest'];
-const CATEGORY_ICON_KEYS = ['comida','transporte','vivienda','ocio','salud','compras','suscripciones','nomina','regalo','extra','transfer','plane','amor','necesidades','calendar','otros'];
+const ACCOUNT_ICON_KEYS = ['wallet','piggy','plane','card','target','extra','invest','bank','key','shield','umbrella','coin'];
+const CATEGORY_ICON_KEYS = ['comida','transporte','vivienda','ocio','salud','compras','suscripciones','nomina','regalo','extra','transfer','plane','amor','necesidades','calendar','paw','cap','gym','coffee','phone','bulb','shield','key','otros'];
 const PASTELS = [
   {name:'green', hex:'#A6E6BE'}, {name:'blue', hex:'#A9C9F2'}, {name:'yellow', hex:'#F2E29B'},
   {name:'lilac', hex:'#CBB8EA'}, {name:'peach', hex:'#F2C6A0'}, {name:'pink', hex:'#F0AFC7'},
+  {name:'red', hex:'#E8857F'}, {name:'mustard', hex:'#D8A847'}, {name:'indigo', hex:'#8C82E3'},
+  {name:'teal', hex:'#4FBFB0'}, {name:'orchid', hex:'#D98BD8'}, {name:'olive', hex:'#A8C86A'},
 ];
-const CATEGORY_COLORS = ['#F2B984','#93BEEA','#E8C97E','#C3AEE8','#EFAAC6','#8FCFCB','#A6B4EA','#EAB8D3','#D2A87F','#8FCBC3','#B2A3E0','#E6C878','#8FC2B6','#F0B4CE','#C7ABE0','#A6C4EA','#D3BC9E'];
+// Lista para elegir: si el color actual no está (p. ej. uno antiguo), sale el primero y marcado
+function pastelPick(cur){ const up = String(cur||'').toUpperCase(); return !cur || PASTELS.some(p=>p.hex===up) ? PASTELS : [{name:'actual', hex:up}].concat(PASTELS.slice(0,-1)); }
+function sameHex(a,b){ return String(a||'').toUpperCase()===String(b||'').toUpperCase(); }
+const CATEGORY_COLORS = ['#F2B984','#93BEEA','#E8C97E','#C3AEE8','#EFAAC6','#8FCFCB','#A6B4EA','#EAB8D3','#D2A87F','#8FCBC3','#B2A3E0','#E6C878','#8FC2B6','#F0B4CE','#C7ABE0','#A6C4EA','#D3BC9E','#F4A79C','#CDE69B','#DDA9E6','#8FD6CC','#C4C9D3','#A6E6BE','#F2E29B'];
+// Paleta para elegir en categorías: 24 tonos distintos, ordenados por color (4 filas de 6)
+const CATEGORY_PICK = ['#E8857F','#B59A8F','#D68F5C','#F2C6A0','#D8A847','#F2E29B',
+  '#D4C766','#A8C86A','#72C472','#A6E6BE','#9AA3B5','#4FBFB0',
+  '#9DE0E7','#5CB8D6','#A9C9F2','#6A92CE','#8C82E3','#C4C9D3',
+  '#CBB8EA','#B07AD8','#E3A1E0','#D473B5','#D9708F','#F0AFC7'];
+function catPickList(cur){ const up = String(cur||'').toUpperCase(); return CATEGORY_PICK.some(h=>h===up) || !cur ? CATEGORY_PICK : [up].concat(CATEGORY_PICK.slice(0,-1)); }
 function catColor(cat){ return (cat && cat.color) || '#98989F'; }
 const OTHER_COLOR = '#8E8E95';
 function hexA(hex, a){ let h = String(hex||'').replace('#',''); if(h.length===3) h = h.split('').map(x=>x+x).join(''); if(!/^[0-9a-f]{6}$/i.test(h)) return hex; const n = parseInt(h,16); return `rgba(${n>>16&255},${n>>8&255},${n&255},${a})`; }
@@ -5027,7 +5048,7 @@ function openAccountModal(accId, presetKind){
         <p class="nom-help">Pon el que anuncie tu broker y cámbialo aquí cuando lo cambien: el nuevo cuenta desde hoy. Se calcula cada día sobre lo que no tienes invertido y se apunta como ingreso el último día de cada mes.</p>
       </div></div>
     <div class="form-row nopad"><label>Icono</label><div class="icon-picker" id="mAccIcons">${ACCOUNT_ICON_KEYS.map(k=>`<button data-icon="${k}" class="${k===acc.icon?'active':''}">${svg(k)}</button>`).join('')}</div></div>
-    <div class="form-row nopad"><label>Color</label><div class="color-picker" id="mAccColors">${PASTELS.map(p=>`<button data-color="${p.hex}" style="background:${p.hex}" class="${p.hex===acc.color?'active':''}"></button>`).join('')}</div></div>
+    <div class="form-row nopad"><label>Color</label><div class="color-picker" id="mAccColors">${pastelPick(acc.color).map(p=>`<button data-color="${p.hex}" style="background:${p.hex}" class="${sameHex(p.hex,acc.color)?'active':''}"></button>`).join('')}</div></div>
     ${accId && !isPrimary && kind==='normal' ? `<button class="btn ghost2" id="mAccMakePrimary" style="width:100%; margin-bottom:14px;">Marcar como cuenta principal</button>` : ''}
     <div class="btn-row">${accId?`<button class="btn danger" id="mAccDelete">Eliminar</button>`:''}<button class="btn solid" id="mAccSave">Guardar</button></div>
   `);
@@ -5147,7 +5168,7 @@ function openGoalModal(goalId){
       <div class="form-row nopad"><label>Mes</label><input type="month" id="mGoalMonth" value="${g.month||defaultMonth}"></div>
     </div>
     <div class="form-row nopad"><label>Icono</label><div class="icon-picker" id="mGoalIcons">${ACCOUNT_ICON_KEYS.map(k=>`<button data-icon="${k}" class="${k===g.icon?'active':''}">${svg(k)}</button>`).join('')}</div></div>
-    <div class="form-row nopad"><label>Color</label><div class="color-picker" id="mGoalColors">${PASTELS.map(p=>`<button data-color="${p.hex}" style="background:${p.hex}" class="${p.hex===g.color?'active':''}"></button>`).join('')}</div></div>
+    <div class="form-row nopad"><label>Color</label><div class="color-picker" id="mGoalColors">${pastelPick(g.color).map(p=>`<button data-color="${p.hex}" style="background:${p.hex}" class="${sameHex(p.hex,g.color)?'active':''}"></button>`).join('')}</div></div>
     <div class="btn-row">${goalId?`<button class="btn danger" id="mGoalDelete">Eliminar</button>`:''}<button class="btn solid" id="mGoalSave">Guardar</button></div>
   `);
   let chosenIcon = g.icon, chosenColor = g.color, chosenKind = g.kind;
@@ -5202,13 +5223,13 @@ function openTransferModal(){
   });
 }
 function openCategoryModal(catId){
-  const cat = catId ? categoryById(catId) : {name:'', icon:CATEGORY_ICON_KEYS[0], type:catTabState.type, color:CATEGORY_COLORS[DATA.categories.length % CATEGORY_COLORS.length]};
+  const cat = catId ? categoryById(catId) : {name:'', icon:CATEGORY_ICON_KEYS[0], type:catTabState.type, color:(CATEGORY_PICK.find(h=>!DATA.categories.some(c=>String(c.color).toUpperCase()===h)) || CATEGORY_PICK[DATA.categories.length % CATEGORY_PICK.length])};
   openModal(`
     <div class="modal-title">${catId?'Editar categoría':'Nueva categoría'}</div>
     <div class="form-row nopad"><label>Nombre</label><input type="text" id="mCatName" value="${cat.name}" placeholder="Ej. Mascotas"></div>
     <div class="form-row nopad"><label>Tipo</label><select id="mCatType" ${catId?'disabled':''}><option value="gasto" ${cat.type==='gasto'?'selected':''}>Gasto</option><option value="ingreso" ${cat.type==='ingreso'?'selected':''}>Ingreso</option></select></div>
     <div class="form-row nopad"><label>Icono</label><div class="icon-picker" id="mCatIcons">${CATEGORY_ICON_KEYS.map(k=>`<button data-icon="${k}" class="${k===cat.icon?'active':''}">${svg(k)}</button>`).join('')}</div></div>
-    <div class="form-row nopad"><label>Color</label><div class="color-picker" id="mCatColors">${CATEGORY_COLORS.map(hex=>`<button data-color="${hex}" style="background:${hex}" class="${hex===cat.color?'active':''}"></button>`).join('')}</div></div>
+    <div class="form-row nopad"><label>Color</label><div class="color-picker" id="mCatColors">${catPickList(cat.color).map(hex=>`<button data-color="${hex}" style="background:${hex}" class="${hex===String(cat.color||'').toUpperCase()?'active':''}"></button>`).join('')}</div></div>
     <div class="btn-row">${catId?`<button class="btn danger" id="mCatDelete">Eliminar</button>`:''}<button class="btn solid" id="mCatSave">${catId?'Guardar':'Crear categoría'}</button></div>
   `);
   let chosenIcon = cat.icon, chosenColor = cat.color;
@@ -6187,7 +6208,7 @@ function openBrokerModal(accId){
       <div class="form-row nopad"><label>Vale hoy</label><input type="tel" inputmode="decimal" id="brVal" placeholder="Ej. 2.858"></div>
     </div>
     <p class="nom-help" style="margin:-8px 2px 16px;">«Has metido» es todo lo que has ingresado en el broker menos lo que hayas sacado. «Vale hoy» es lo que te marca su app.</p>`}
-    <div class="form-row nopad"><label>Color</label><div class="color-picker" id="brColors">${PASTELS.map(x=>`<button data-color="${x.hex}" style="background:${x.hex}" class="${x.hex===color0?'active':''}"></button>`).join('')}</div></div>
+    <div class="form-row nopad"><label>Color</label><div class="color-picker" id="brColors">${pastelPick(color0).map(x=>`<button data-color="${x.hex}" style="background:${x.hex}" class="${sameHex(x.hex,color0)?'active':''}"></button>`).join('')}</div></div>
     <div class="br-sw">
       <label class="switch-row"><span class="sw-text"><b>Aportación mensual</b><small>${acc && brApartados(acc.id).length ? 'Va a lo que tienes sin repartir; la de cada producto, en su apartado' : 'Se apunta sola cada mes'}</small></span><input type="checkbox" id="brPlanOn" ${p && p.active!==false?'checked':''} ${normals.length?'':'disabled'}><i class="switch"></i></label>
       <div id="brPlanBox" style="${p && p.active!==false?'':'display:none;'}">
@@ -6444,7 +6465,7 @@ function openApartadoModal(accId, apId){
     </div>
     <p class="nom-help" id="apHelp" style="margin:-8px 2px 16px;"></p>`}
     <div class="form-row nopad"><label>Tipo</label><div class="ap-types" id="apTypes">${AP_TYPES.map(t=>`<button class="chip ${t.id===(a ? apType(a) : 'indexado')?'active':''}" data-t="${t.id}">${t.name}</button>`).join('')}</div></div>
-    <div class="form-row nopad"><label>Color</label><div class="color-picker" id="apColors">${PASTELS.map(x=>`<button data-color="${x.hex}" style="background:${x.hex}" class="${x.hex===color0?'active':''}"></button>`).join('')}</div></div>
+    <div class="form-row nopad"><label>Color</label><div class="color-picker" id="apColors">${pastelPick(color0).map(x=>`<button data-color="${x.hex}" style="background:${x.hex}" class="${sameHex(x.hex,color0)?'active':''}"></button>`).join('')}</div></div>
     <div class="br-sw">
       <label class="switch-row"><span class="sw-text"><b>Aportación mensual</b><small>${!a && cartPlan ? `Si tus ${fmtMoney(cartPlan.amount)}€ al mes van a este producto, actívala` : 'Se apunta sola cada mes en este apartado'}</small></span><input type="checkbox" id="apPlanOn" ${p && p.active!==false?'checked':''} ${normals.length?'':'disabled'}><i class="switch"></i></label>
       <div id="apPlanBox" style="${p && p.active!==false?'':'display:none;'}">
@@ -7143,7 +7164,7 @@ function openInvAssetModal(id){
       <p class="nom-help" id="invCodeHelp">${type==='cripto' ? 'Para criptos pon su símbolo (BTC, ETH, SOL…) y traigo el precio solo.' : 'Para identificarlo mejor.'}</p></div>
     <div class="form-row nopad" id="invUnitsRow" style="${type==='cripto'?'':'display:none;'}"><label>Cuántas tienes (opcional)</label><input type="tel" inputmode="decimal" id="invUnits" value="${+a.units>0 ? invUnitsStr(a.units) : ''}" placeholder="Ej. 0,0125"></div>
     ${accs.length>1 ? `<div class="form-row nopad"><label>Cuenta</label><select id="invAcc" ${hasOps?'disabled':''}>${accs.map(x=>`<option value="${x.id}" ${x.id===a.accountId?'selected':''}>${escHtml(x.name)}</option>`).join('')}</select></div>` : ''}
-    <div class="form-row nopad"><label>Color</label><div class="color-picker" id="invColors">${PASTELS.map(p=>`<button data-color="${p.hex}" style="background:${p.hex}" class="${p.hex===(color||invType(type).color)?'active':''}"></button>`).join('')}</div></div>
+    <div class="form-row nopad"><label>Color</label><div class="color-picker" id="invColors">${pastelPick(color||invType(type).color).map(p=>`<button data-color="${p.hex}" style="background:${p.hex}" class="${sameHex(p.hex,color||invType(type).color)?'active':''}"></button>`).join('')}</div></div>
     ${!id ? `<label class="switch-row" style="margin-bottom:12px;"><span class="sw-text"><b>Ya tengo dinero aquí</b><small>Para lo que compraste antes de usar Erario</small></span><input type="checkbox" id="invHas"><i class="switch"></i></label>
     <div id="invHasBox" style="display:none;"><div class="nom-two">
       <div class="form-row nopad"><label>Has metido</label><input type="tel" inputmode="decimal" id="invCost" placeholder="Ej. 1.500"></div>
