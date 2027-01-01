@@ -1143,6 +1143,7 @@ html[data-theme="inferno"] .inv-tile{border-color:rgba(232,37,26,.45);} html[dat
 .an-mread b{font-family:var(--font-display); font-weight:700; font-size:15px;} .an-mread b.inv-pos{color:var(--green);} .an-mread b.inv-neg{color:var(--red);}
 .tasa-head{display:flex; align-items:center; justify-content:center; gap:14px; margin-top:-4px;}
 .tasa-big{font-family:var(--font-display); font-weight:800; font-size:46px; line-height:1; letter-spacing:-.02em; color:var(--text); font-variant-numeric:tabular-nums;}
+.tasa-big.none{color:var(--text-faint); font-size:34px; opacity:.7;}
 .tasa-big span{font-size:.5em; font-weight:700; margin-left:2px; opacity:.8;}
 .tasa-big.pos{color:var(--text);} .tasa-big.top{color:var(--green);} .tasa-big.neg{color:var(--red);}
 .tasa-side{display:flex; flex-direction:column; align-items:flex-start; gap:6px; min-width:0;}
@@ -2656,7 +2657,10 @@ function tasaData(){
   const main = gran==='anio' ? Object.assign(tasaOf(R, accId), {label:String(R.start.getFullYear()), partial: R.start.getFullYear()===now.getFullYear()})
     : Object.assign(tasaOf(periodRange('mes', refK - nowK), accId), {label: monthYearLabel(new Date(Math.floor(refK/12), refK%12, 1)), partial: refK===nowK});
   const months = [];
-  for(let k = refK - 5; k <= refK; k++){ if(k < firstK) continue; const off = k - nowK; const x = tasaOf(periodRange('mes', off), accId); months.push(Object.assign(x, {k, off, partial: k===nowK, name: MESES_CORTOS[k%12].toLowerCase(), sel: gran!=='anio' && k===refK})); }
+  // Ventana fija de 6 meses: los últimos hasta hoy. Si miras uno más antiguo, se desplaza dejando
+  // siempre meses más nuevos a la derecha para poder volver tocando (el seleccionado solo se resalta).
+  const endK = refK >= nowK - 5 ? nowK : Math.min(nowK, Math.max(refK + 3, firstK + 5));
+  for(let k = endK - 5; k <= endK; k++){ if(k < firstK) continue; const off = k - nowK; const x = tasaOf(periodRange('mes', off), accId); months.push(Object.assign(x, {k, off, partial: k===nowK, name: MESES_CORTOS[k%12].toLowerCase(), sel: gran!=='anio' && k===refK})); }
   // Tu media y tu récord: los meses cerrados (hasta 12) antes del de referencia
   const past = [];
   for(let k = refK - 12; k < refK; k++){ if(k < firstK || k >= nowK) continue; const x = tasaOf(periodRange('mes', k - nowK), accId); if(x.tasa!=null) past.push(Object.assign(x, {k})); }
@@ -2669,7 +2673,7 @@ function tasaFmt(v){ return v==null ? '—' : (Math.round(v)===0 ? '0' : Math.ro
 function renderTasaCard(){
   const D = tasaData(); const m = D.main;
   if(m.tasa==null && !D.months.some(x=>x.tasa!=null)) return `<div class="card tasa-card" id="tasaCard"><div class="card-title">Tu tasa de ahorro</div><p class="tasa-empty">${DATA.transactions.some(t=>t.type==='ingreso') ? 'No hay ingresos en estos meses: elige otro periodo para ver qué parte de lo que entra te quedas.' : 'Cuando tengas ingresos apuntados verás aquí qué parte de lo que entra te quedas.'}</p></div>`;
-  const t = m.tasa; const cls = t==null ? '' : t<0 ? 'neg' : t>=20 ? 'top' : 'pos';
+  const t = m.tasa; const cls = t==null ? 'none' : t<0 ? 'neg' : t>=20 ? 'top' : 'pos';
   const r = t==null ? 0 : Math.round(t);
   let msg;
   if(t==null) msg = 'Sin ingresos en este periodo';
